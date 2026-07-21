@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FFFDE7"/>
+<text x="80" y="70" font-family="Noto Sans SC" font-weight="700" font-size="14" fill="#C4956A" letter-spacing="4">🌱 养菌原理</text>
+<text x="80" y="125" font-family="Noto Sans SC" font-weight="700" font-size="38" fill="#37474F">低聚果糖 — 好菌的专属养料</text>
+<line x1="80" y1="150" x2="160" y2="150" stroke="#2E7D32" stroke-width="3"/>
+<g transform="translate(60,310)">
+  <rect x="0" y="10" width="40" height="40" rx="5" fill="rgba(196,149,106,0.15)" stroke="#C4956A" stroke-width="1"/><line x1="40" y1="30" x2="70" y2="30" stroke="#E0E0E0" stroke-width="2"/>
+  <rect x="70" y="10" width="40" height="40" rx="5" fill="rgba(196,149,106,0.15)" stroke="#C4956A" stroke-width="1"/><line x1="110" y1="30" x2="140" y2="30" stroke="#E0E0E0" stroke-width="2"/>
+  <rect x="140" y="10" width="40" height="40" rx="5" fill="rgba(196,149,106,0.15)" stroke="#C4956A" stroke-width="1"/><line x1="180" y1="30" x2="210" y2="30" stroke="#E0E0E0" stroke-width="2"/>
+  <rect x="210" y="10" width="40" height="40" rx="5" fill="rgba(196,149,106,0.15)" stroke="#C4956A" stroke-width="1"/>
+  <line x1="250" y1="30" x2="290" y2="0" stroke="#81C784" stroke-width="1.5"/><circle cx="305" cy="-3" r="10" fill="rgba(129,199,132,0.15)" stroke="#81C784" stroke-width="1"/>
+  <line x1="250" y1="30" x2="290" y2="30" stroke="#81C784" stroke-width="1.5"/><circle cx="305" cy="30" r="10" fill="rgba(129,199,132,0.15)" stroke="#81C784" stroke-width="1"/>
+  <line x1="250" y1="30" x2="290" y2="60" stroke="#81C784" stroke-width="1.5"/><circle cx="305" cy="63" r="10" fill="rgba(129,199,132,0.15)" stroke="#81C784" stroke-width="1"/>
+</g>
+<rect x="80" y="500" width="1120" height="55" rx="8" fill="rgba(46,125,50,0.04)"/><text x="640" y="535" font-family="Noto Sans SC" font-size="14" fill="#2E7D32" text-anchor="middle" font-weight="500">只喂养好菌，不喂养坏菌 · 帮助构建健康的肠道微生态</text></svg>

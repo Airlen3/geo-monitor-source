@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FAFAF0"/>
+<text x="80" y="70" font-family="Noto Sans SC" font-weight="700" font-size="14" fill="#2E7D32" letter-spacing="4">核心成分</text>
+<text x="320" y="125" font-family="Noto Sans SC" font-weight="700" font-size="38" fill="#37474F">圆苞车前子壳粉</text>
+<line x1="320" y1="150" x2="400" y2="150" stroke="#2E7D32" stroke-width="3"/>
+<g transform="translate(200,400)"><circle cx="0" cy="0" r="150" fill="none" stroke="#E0E0E0" stroke-width="25"/><path d="M0,-150 A150,150 0 1,1 -92.7,-117.8" fill="none" stroke="#2E7D32" stroke-width="25" stroke-linecap="round"/><text x="0" y="10" font-family="Inter" font-weight="800" font-size="52" fill="#2E7D32" text-anchor="middle">80%</text><text x="0" y="35" font-family="Noto Sans SC" font-weight="300" font-size="15" fill="#78909C" text-anchor="middle">膳食纤维</text></g>
+<g transform="translate(550,240)"><text font-family="Noto Sans SC" font-weight="700" font-size="22" fill="#2E7D32">膳食纤维含量80%</text><text y="45" font-family="Noto Sans SC" font-weight="300" font-size="16" fill="#78909C">植物界之最，遇水膨胀10-30倍</text><text y="80" font-family="Noto Sans SC" font-size="14" fill="#78909C">形成柔软凝胶，温和推动排便</text><rect y="110" width="380" height="80" rx="10" fill="#F5F0E8" stroke="#E0E0E0" stroke-width="1"/><text y="140" x="15" font-family="Noto Sans SC" font-weight="600" font-size="14" fill="#66BB6A">✅ 确定性高的物理作用</text><text y="170" x="15" font-family="Noto Sans SC" font-size="12" fill="#78909C">不依赖胃酸 · 无需消化酶 · 效果稳定</text></g></svg>

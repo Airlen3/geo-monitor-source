@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FAFAF0"/>
+<text x="80" y="70" font-family="Noto Sans SC" font-weight="700" font-size="14" fill="#2E7D32" letter-spacing="4">⚡ 效率对比</text>
+<text x="80" y="125" font-family="Noto Sans SC" font-weight="700" font-size="38" fill="#37474F">不是水果不好，是效率不够</text>
+<line x1="80" y1="150" x2="160" y2="150" stroke="#2E7D32" stroke-width="3"/>
+<g transform="translate(180,280)"><rect width="160" height="60" rx="10" fill="rgba(229,115,115,0.06)" stroke="#E57373" stroke-width="1"/><text x="80" y="38" font-family="Noto Sans SC" font-weight="700" font-size="24" text-anchor="middle">🍎</text></g>
+<g transform="translate(180,360)"><rect width="160" height="20" rx="5" fill="#E0E0E0"/><rect width="28" height="20" rx="5" fill="#E57373"/><text x="80" y="40" font-family="Noto Sans SC" font-size="12" fill="#78909C" text-anchor="middle">10颗苹果</text></g>
+<text x="640" y="320" font-family="Inter" font-weight="800" font-size="32" fill="#2E7D32" text-anchor="middle">VS</text>
+<g transform="translate(940,280)"><rect width="160" height="280" rx="10" fill="rgba(46,125,50,0.06)" stroke="#2E7D32" stroke-width="1"/><text x="80" y="40" font-family="Noto Sans SC" font-weight="700" font-size="24" text-anchor="middle">📦</text></g>
+<g transform="translate(940,580)"><rect width="160" height="20" rx="5" fill="#E0E0E0"/><rect width="160" height="20" rx="5" fill="#66BB6A"/><text x="80" y="40" font-family="Noto Sans SC" font-size="12" fill="#78909C" text-anchor="middle">1包三清植物粉</text></g>
+<text x="640" y="470" font-family="Noto Sans SC" font-weight="600" font-size="18" fill="#2E7D32" text-anchor="middle">10颗苹果 ≈ 1包三清植物粉的有效纤维</text>
+<rect x="480" y="520" width="320" height="50" rx="25" fill="rgba(46,125,50,0.06)"/><text x="640" y="552" font-family="Noto Sans SC" font-weight="500" font-size="14" fill="#2E7D32" text-anchor="middle">一小包，顶一堆 · 不占胃容量</text></svg>

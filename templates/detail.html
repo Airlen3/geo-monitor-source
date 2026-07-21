@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>监测详情 - 峰哥GEO监测系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+            background: #f5f7fa; color: #1a1a2e;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white; padding: 20px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; }
+        .header a:hover { color: white; }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 24px 32px; }
+
+        .filters { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+        .filters select, .filters input {
+            padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px;
+            font-size: 13px; background: white;
+        }
+        .filters label { font-size: 13px; font-weight: 600; color: #555; }
+
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        th { background: #f8f9fa; text-align: left; padding: 12px 14px; font-size: 12px; font-weight: 600; color: #555; border-bottom: 2px solid #eee; }
+        td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+        tr:hover { background: #f8f9fa; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .badge-yes { background: #d4edda; color: #155724; }
+        .badge-no { background: #f8d7da; color: #721c24; }
+        .badge-error { background: #f8d7da; color: #721c24; }
+        .badge-positive { background: #d4edda; color: #155724; }
+        .badge-neutral { background: #fff3cd; color: #856404; }
+        .badge-negative { background: #f8d7da; color: #721c24; }
+
+        .answer-preview {
+            max-width: 400px; max-height: 80px; overflow: hidden;
+            cursor: pointer; color: #555; font-size: 12px; line-height: 1.5;
+            position: relative;
+        }
+        .answer-preview.expanded { max-height: none; }
+        .answer-preview::after {
+            content: '展开'; position: absolute; bottom: 0; right: 0;
+            background: white; padding: 0 4px; font-size: 11px; color: #2980b9;
+        }
+        .answer-preview.expanded::after { content: '收起'; }
+
+        .sentiment-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+        .sentiment-dot.positive { background: #27ae60; }
+        .sentiment-dot.neutral { background: #f39c12; }
+        .sentiment-dot.negative { background: #e74c3c; }
+
+        .platform-tag {
+            display: inline-block; padding: 2px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 600;
+        }
+        .platform-tag.deepseek { background: #e8f0fe; color: #1967d2; }
+        .platform-tag.doubao { background: #fef3e8; color: #e67e22; }
+
+        .back-link { margin-bottom: 16px; display: inline-block; }
+
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .pagination button { padding: 6px 14px; border: 1px solid #ddd; border-radius: 6px; background: white; cursor: pointer; font-size: 13px; }
+        .pagination button:hover { background: #f0f0f0; }
+
+        .stats-bar {
+            background: white; border-radius: 12px; padding: 16px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;
+            display: flex; gap: 32px; font-size: 13px;
+        }
+        .stats-bar .item { }
+        .stats-bar .num { font-size: 24px; font-weight: 700; }
+        .stats-bar .label { color: #888; font-size: 11px; margin-top: 2px; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>📋 监测详情</h1>
+    <a href="/">← 返回仪表盘</a>
+</div>
+<div class="container">
+    <div class="stats-bar" id="stats-bar">
+        <div class="item"><div class="num" id="stat-total">--</div><div class="label">总查询</div></div>
+        <div class="item"><div class="num" id="stat-mentioned">--</div><div class="label">提及次数</div></div>
+        <div class="item"><div class="num" id="stat-positive">--</div><div class="label">正面</div></div>
+        <div class="item"><div class="num" id="stat-neutral">--</div><div class="label">中性</div></div>
+        <div class="item"><div class="num" id="stat-negative">--</div><div class="label">负面</div></div>
+    </div>
+
+    <div class="filters">
+        <label>日期:</label>
+        <select id="filter-date" onchange="loadData()"></select>
+        <label>平台:</label>
+        <select id="filter-platform" onchange="loadData()">
+            <option value="">全部</option>
+            <!-- <option value="deepseek">DeepSeek</option> -->
+            <option value="doubao">豆包 AI</option>
+        </select>
+        <label>关键词搜索:</label>
+        <input type="text" id="filter-query" placeholder="输入关键词..." oninput="loadData()" style="width:200px;">
+    </div>
+
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>关键词</th>
+                    <th>平台</th>
+                    <th>提及</th>
+                    <th>情感</th>
+                    <th>信源</th>
+                    <th>回答预览</th>
+                </tr>
+            </thead>
+            <tbody id="detail-body">
+                <tr><td colspan="6" style="text-align:center;padding:40px;color:#888;">加载中...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+async function loadData() {
+    const date = document.getElementById('filter-date').value;
+    const platform = document.getElementById('filter-platform').value;
+    const query = document.getElementById('filter-query').value.trim();
+
+    let url = '/api/detail?date=' + date;
+    if (platform) url += '&platform=' + platform;
+    if (query) url += '&query=' + encodeURIComponent(query);
+
+    try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+        renderTable(data);
+        updateStats(data);
+    } catch(e) {
+        document.getElementById('detail-body').innerHTML =
+            '<tr><td colspan="6" style="text-align:center;padding:40px;color:#e74c3c;">加载失败: ' + e.message + '</td></tr>';
+    }
+}
+
+function renderTable(data) {
+    const tbody = document.getElementById('detail-body');
+    if (!data.results || data.results.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:#888;">暂无数据</td></tr>';
+        return;
+    }
+
+    const platformNames = { deepseek: 'DeepSeek', doubao: '豆包 AI' };
+
+    tbody.innerHTML = data.results.map(r => {
+        const mentioned = r.brand_mentioned;
+        const sentiment = r.mention_sentiment || 'neutral';
+        const sentimentLabel = sentiment === 'positive' ? '正面' : sentiment === 'negative' ? '负面' : '中性';
+
+        let sources = '—';
+        try {
+            const cs = typeof r.cited_source === 'string' ? JSON.parse(r.cited_source) : (r.cited_source || {});
+            if (cs && cs.sources) sources = cs.sources.join('、');
+        } catch(e) {}
+
+        const answerPreview = r.answer_text ? r.answer_text.substring(0, 300) + (r.answer_text.length > 300 ? '...' : '') : '(无回答)';
+        const hasError = r.raw_response && r.raw_response.includes('error');
+
+        return `<tr>
+            <td style="font-weight:500;">${r.query}</td>
+            <td><span class="platform-tag ${r.platform}">${platformNames[r.platform] || r.platform}</span></td>
+            <td>
+                ${hasError ? '<span class="badge badge-error">⚠️ 错误</span>' :
+                  `<span class="badge ${mentioned ? 'badge-yes' : 'badge-no'}">${mentioned ? '✅ 是' : '❌ 否'}</span>`}
+            </td>
+            <td>${hasError ? '—' : `<span class="sentiment-dot ${sentiment}"></span> ${sentimentLabel}`}</td>
+            <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${hasError ? '—' : sources}</td>
+            <td><div class="answer-preview" onclick="this.classList.toggle('expanded')">${answerPreview}</div></td>
+        </tr>`;
+    }).join('');
+}
+
+function updateStats(data) {
+    const results = data.results || [];
+    const total = results.length;
+    const mentioned = results.filter(r => r.brand_mentioned).length;
+    const positive = results.filter(r => r.mention_sentiment === 'positive').length;
+    const neutral = results.filter(r => r.mention_sentiment === 'neutral').length;
+    const negative = results.filter(r => r.mention_sentiment === 'negative').length;
+
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-mentioned').textContent = mentioned;
+    document.getElementById('stat-positive').textContent = positive;
+    document.getElementById('stat-neutral').textContent = neutral;
+    document.getElementById('stat-negative').textContent = negative;
+}
+
+async function initDatePicker() {
+    try {
+        const resp = await fetch('/api/dashboard');
+        const data = await resp.json();
+        if (data.status === 'empty') return;
+
+        const history = data.history || [];
+        const dates = [...new Set(history.map(h => h.run_date))].sort().reverse();
+        const select = document.getElementById('filter-date');
+
+        dates.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d; opt.textContent = d;
+            select.appendChild(opt);
+        });
+        if (dates.length > 0) {
+            select.value = dates[0];
+            loadData();
+        }
+    } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', initDatePicker);
+</script>
+</body>
+</html>

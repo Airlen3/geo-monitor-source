@@ -1,0 +1,8 @@
+config.py
+check_doubao.sh
+projects.json
+*.db
+venv/
+__pycache__/
+*.pyc
+.DS_Store

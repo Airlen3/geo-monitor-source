@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>峰哥GEO监测系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #f5f7fa; color: #1a1a2e; min-height: 100vh; }
+        .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: white; padding: 24px 32px; }
+        .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+        .header p { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+        .header .subtitle { display: flex; align-items: center; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+        .header .subtitle span { font-size: 13px; }
+        .tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+        .tag-blue { background: #4a90d9; color: white; }
+        .tag-green { background: #27ae60; color: white; }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 24px 32px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .card .label { font-size: 12px; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card .value { font-size: 32px; font-weight: 700; margin-top: 6px; }
+        .card .sub { font-size: 12px; color: #888; margin-top: 4px; }
+        .card.green .value { color: #27ae60; }
+        .card.blue .value { color: #2980b9; }
+        .card.orange .value { color: #e67e22; }
+        .card.purple .value { color: #8e44ad; }
+
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        @media (max-width: 800px) { .row { grid-template-columns: 1fr; } }
+
+        .panel { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #333; }
+        .panel .chart-container { height: 250px; }
+
+        .platform-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+        @media (max-width: 600px) { .platform-cards { grid-template-columns: 1fr; } }
+        .pcard { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+        .pcard .name { font-size: 13px; color: #555; font-weight: 600; }
+        .pcard .stat { font-size: 28px; font-weight: 700; margin: 8px 0; }
+        .pcard .bar-bg { height: 6px; background: #eee; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+        .pcard .bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s; }
+        .pcard.deepseek .stat { color: #4a90d9; }
+        .pcard.deepseek .bar-fill { background: #4a90d9; }
+        .pcard.doubao .stat { color: #e67e22; }
+        .pcard.doubao .bar-fill { background: #e67e22; }
+
+        .detail-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .detail-table th { background: #f8f9fa; text-align: left; padding: 10px 12px; font-weight: 600; color: #555; border-bottom: 2px solid #eee; }
+        .detail-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; }
+        .detail-table tr:hover { background: #f8f9fa; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .badge-yes { background: #d4edda; color: #155724; }
+        .badge-no { background: #f8d7da; color: #721c24; }
+        .badge-positive { background: #d4edda; color: #155724; }
+        .badge-neutral { background: #fff3cd; color: #856404; }
+        .badge-negative { background: #f8d7da; color: #721c24; }
+        .badge-error { background: #f8d7da; color: #721c24; }
+
+        .actions { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .btn-primary { background: #2980b9; color: white; }
+        .btn-primary:hover { background: #2471a3; }
+        .btn-primary:disabled { background: #a0c4e4; cursor: not-allowed; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-success:hover { background: #219a52; }
+        .btn-outline { background: transparent; color: #555; border: 1px solid #ddd; }
+        .btn-outline:hover { border-color: #2980b9; color: #2980b9; }
+        .btn-danger { background: transparent; color: #e74c3c; border: 1px solid #e74c3c; font-size: 12px; padding: 6px 14px; }
+        .btn-danger:hover { background: #e74c3c; color: white; }
+
+        .status-bar { background: #e8f4fd; border: 1px solid #b6d4fe; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; color: #0c5460; display: none; }
+        .status-bar.error { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        .last-update { font-size: 12px; color: #888; text-align: center; margin-top: 32px; padding: 16px; }
+
+        .sentiment-row { display: flex; gap: 8px; align-items: center; }
+        .sentiment-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .sentiment-dot.positive { background: #27ae60; }
+        .sentiment-dot.neutral { background: #f39c12; }
+        .sentiment-dot.negative { background: #e74c3c; }
+
+        .no-data { text-align: center; padding: 60px 20px; color: #888; }
+        .no-data .icon { font-size: 48px; margin-bottom: 16px; }
+        .no-data h3 { font-size: 18px; margin-bottom: 8px; color: #555; }
+        .config-info { font-size: 12px; color: #999; margin-top: 8px; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>峰哥GEO监测系统</h1>
+    <p>生成式引擎优化 · 品牌可见度监控</p>
+    <div class="subtitle">
+        <span class="tag tag-blue">监控关键词: <span id="keyword-count">--</span> 个</span>
+        <span class="tag tag-green" id="last-date-tag">暂无数据</span>
+        <select id="project-selector" style="margin-left:12px;padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,0.5);background:rgba(0,0,0,0.25);color:white;font-size:13px;font-weight:600;cursor:pointer;outline:none;">
+            <option style="background:#1a1a2e;color:white;" value="">加载中...</option>
+        </select>
+	        <span onclick="doSwitch()" style="font-size:12px;color:white;cursor:pointer;background:#27ae60;padding:3px 12px;border-radius:4px;font-weight:600;">切换</span>
+        <span onclick="showCreateProject()" style="font-size:12px;color:rgba(255,255,255,0.8);cursor:pointer;background:rgba(255,255,255,0.1);padding:3px 10px;border-radius:4px;">+ 新建</span>
+        <span onclick="deleteCurrentProject()" style="font-size:12px;color:rgba(255,100,100,0.8);cursor:pointer;background:rgba(255,0,0,0.1);padding:3px 10px;border-radius:4px;">✕ 删除</span>
+        <span id="next-run-info" style="font-size:12px;opacity:0.6;">手动监测</span>
+<span style="font-size:10px;opacity:0.4;margin-left:6px;">v2.0</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="status-bar" id="status-bar"></div>
+
+    <!-- 当前项目指示器 -->
+    <div id="current-project-banner" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);color:white;border-radius:10px;padding:12px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:14px;opacity:0.7;">当前项目</span>
+        <span id="banner-project-name" style="font-size:20px;font-weight:700;"></span>
+        <span id="banner-brand-name" style="font-size:13px;opacity:0.7;background:rgba(255,255,255,0.15);padding:3px 10px;border-radius:4px;"></span>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-primary" id="btn-run" onclick="runNow()">立即监测</button>
+        <a href="/detail" class="btn btn-outline" style="text-decoration:none;">查看详情</a>
+        <button class="btn btn-danger" onclick="clearData()" style="margin-left:auto;">🗑 清空数据</button>
+    </div>
+
+    <!-- 自定义查询 -->
+    <div class="panel" style="margin-bottom:24px;padding:16px 20px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <input type="text" id="custom-keyword" placeholder="输入关键词，如：泉州祛斑哪家好" style="flex:1;min-width:200px;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;">
+            <span style="font-size:13px;color:#555;white-space:nowrap;display:flex;align-items:center;gap:4px;">提及 <input type="text" id="query-brand" value="芭妃娅" style="width:90px;padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;text-align:center;" title="要查询的品牌名，默认芭妃娅"></span>
+            <select id="custom-platform" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:white;">
+                <option value="all">全部平台</option>
+                <!-- <option value="deepseek">DeepSeek</option> -->
+                <option value="doubao">豆包 AI</option>
+            </select>
+            <button class="btn btn-success" onclick="customQuery()" id="btn-custom">查询</button>
+        </div>
+        <div style="font-size:11px;color:#888;margin-bottom:4px;">品牌名默认为芭妃娅，可改为其他品牌查询</div>
+        <div id="custom-result" style="display:none;margin-top:12px;padding:12px 16px;background:#f8f9fa;border-radius:8px;"></div>
+    </div>
+
+    <!-- 新建项目弹窗 -->
+    <div id="create-project-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1001;justify-content:center;align-items:center;">
+        <div style="background:white;border-radius:12px;width:90%;max-width:450px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.2);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <span style="font-weight:600;font-size:16px;">新建项目</span>
+                <span onclick="hideCreateProject()" style="font-size:24px;cursor:pointer;color:#888;">×</span>
+            </div>
+            <div style="margin-bottom:12px;">
+                <div style="font-size:13px;color:#555;margin-bottom:4px;">项目ID（英文，用作标识）</div>
+                <input type="text" id="new-pid" placeholder="如: zhongkang" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;box-sizing:border-box;">
+            </div>
+            <div style="margin-bottom:12px;">
+                <div style="font-size:13px;color:#555;margin-bottom:4px;">项目名称</div>
+                <input type="text" id="new-pname" placeholder="如: 中康佰年" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;box-sizing:border-box;">
+            </div>
+            <div style="margin-bottom:20px;">
+                <div style="font-size:13px;color:#555;margin-bottom:4px;">品牌名（在AI回答中搜索的词）</div>
+                <input type="text" id="new-pbrand" placeholder="如: 中康佰年" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;box-sizing:border-box;">
+            </div>
+            <div style="margin-bottom:16px;font-size:12px;color:#888;">关键词可在创建后到关键词管理中添加</div>
+            <button class="btn btn-primary" onclick="createProject()" style="width:100%;">创建项目</button>
+        </div>
+    </div>
+
+    <div id="progress-bar-wrap" style="display:none;margin-bottom:16px;">
+        <div style="background:#eee;border-radius:8px;overflow:hidden;height:20px;">
+            <div id="progress-fill" style="width:0%;height:100%;background:linear-gradient(90deg,#4a90d9,#27ae60);border-radius:8px;transition:width 1s;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#888;margin-top:4px;">
+            <span id="progress-text">0%</span>
+            <span id="progress-detail">准备中...</span>
+        </div>
+    </div>
+
+    <!-- 概览卡片 -->
+    <div class="cards" id="overview-cards">
+        <div class="card blue"><div class="label">监测关键词</div><div class="value" id="ov-total">--</div><div class="sub">总计查询次数</div></div>
+        <div class="card green"><div class="label">被推荐次数</div><div class="value" id="ov-mentioned">--</div><div class="sub">芭妃娅被AI提及</div></div>
+        <div class="card orange"><div class="label">推荐率</div><div class="value" id="ov-rate">--</div><div class="sub">提及次数 / 总查询</div></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:24px;padding:16px 20px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <span style="font-weight:600;font-size:14px;">📋 关键词管理</span>
+            <span style="font-size:12px;color:#888;">共 <span id="kw-manage-count">--</span> 个</span>
+            <span style="flex:1;"></span>
+            <span onclick="showCreateProject()" style="font-size:12px;color:#2980b9;cursor:pointer;">+ 新建项目</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="new-keyword" placeholder="输入新关键词，如：泉州美白推荐" style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:13px;">
+            <button class="btn btn-success" onclick="addKeyword()">添加</button>
+        </div>
+        <div id="keyword-list" style="border:1px solid #eee;border-radius:8px;padding:6px;"></div>
+    </div>
+
+    <!-- 提及原文弹窗 -->
+    <div id="mention-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;" onclick="if(event.target===this)closeMentionModal()">
+        <div style="background:white;border-radius:12px;width:90%;max-width:700px;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.2);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <div><span style="font-weight:600;font-size:16px;" id="modal-title"></span> <span style="display:inline-block;font-size:12px;padding:3px 8px;border-radius:4px;margin-left:8px;" id="modal-badge"></span></div>
+                <span onclick="closeMentionModal()" style="font-size:24px;cursor:pointer;color:#888;line-height:1;">×</span>
+            </div>
+            <div id="modal-content" style="font-size:14px;line-height:1.8;color:#333;white-space:pre-wrap;background:#f8f9fa;padding:16px;border-radius:8px;max-height:60vh;overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- 各平台数据 -->
+    <div class="panel" style="margin-bottom:24px;">
+        <h3>各平台表现</h3>
+        <div class="platform-cards" id="platform-cards">
+            <!-- DeepSeek 卡片已隐藏，恢复时取消注释下一行 -->
+            <!-- <div class="pcard deepseek"><div class="name">DeepSeek</div><div class="stat" id="ds-stat">--</div><div class="bar-bg"><div class="bar-fill" id="ds-bar" style="width:0%"></div></div><div class="config-info" id="ds-info"></div></div> -->
+            <div class="pcard doubao"><div class="name">豆包 AI</div><div class="stat" id="db-stat">--</div><div class="bar-bg"><div class="bar-fill" id="db-bar" style="width:0%"></div></div><div class="config-info" id="db-info"></div></div>
+        </div>
+    </div>
+
+    <!-- 趋势图 -->
+    <div class="row">
+        <div class="panel"><h3>各平台推荐次数趋势</h3><div class="chart-container"><canvas id="trend-chart"></canvas></div></div>
+        <div class="panel"><h3>平台推荐率对比</h3><div class="chart-container"><canvas id="rate-chart"></canvas></div></div>
+    </div>
+</div>
+
+<div class="last-update" style="text-align:center;padding:24px;color:#888;font-size:13px;"><span id="last-update-time">等待首次监测...</span></div>
+
+<script>
+let trendChart = null;
+let rateChart = null;
+let runPollTimer = null;
+
+async function refresh() {
+    try {
+        const resp = await fetch('/api/dashboard');
+        const data = await resp.json();
+        // 同步当前项目的品牌名和横幅
+        if (data.brand) {
+            var bi = document.getElementById('query-brand');
+            if (bi) bi.value = data.brand;
+        }
+        if (data.project_name) {
+            document.getElementById('banner-project-name').textContent = data.project_name;
+        }
+        if (data.brand) {
+            document.getElementById('banner-brand-name').textContent = '品牌: ' + data.brand;
+        }
+        if (data.status === 'empty') {
+            // 空数据时显示全0，不显示暂无数据
+            document.getElementById('last-date-tag').textContent = '📅 暂无数据';
+            document.getElementById('keyword-count').textContent = document.getElementById('kw-manage-count') ? document.getElementById('kw-manage-count').textContent : '5';
+            document.getElementById('ov-total').textContent = '0';
+            document.getElementById('ov-mentioned').textContent = '0';
+            document.getElementById('ov-rate').textContent = '0%';
+            // document.getElementById('ds-stat').textContent = '0/0';  // DeepSeek 隐藏
+            document.getElementById('db-stat').textContent = '0/0';
+            // document.getElementById('ds-bar').style.width = '0%';
+            document.getElementById('db-bar').style.width = '0%';
+            // document.getElementById('ds-info').textContent = '待监测';
+            document.getElementById('db-info').textContent = '待监测';
+            document.getElementById('last-update-time').textContent = '数据已清空，点击「立即监测」开始';
+            return;
+        }
+        restoreCards();
+
+        document.getElementById('last-date-tag').textContent = '📅 ' + data.date;
+        document.getElementById('ov-total').textContent = data.total_keywords;
+        document.getElementById('ov-mentioned').textContent = data.total_mentioned;
+        document.getElementById('ov-rate').textContent = data.mention_rate + '%';
+
+        const pf = data.platforms || {};
+        // const ds = pf['deepseek'] || {total:0, mentioned:0};  // DeepSeek 隐藏
+        const db = pf['doubao'] || {total:0, mentioned:0};
+
+        // document.getElementById('ds-stat').textContent = ds.mentioned + '/' + ds.total;  // DeepSeek 隐藏
+        document.getElementById('db-stat').textContent = db.mentioned + '/' + db.total;
+        // document.getElementById('ds-bar').style.width = (ds.total ? (ds.mentioned/ds.total*100) : 0) + '%';
+        document.getElementById('db-bar').style.width = (db.total ? (db.mentioned/db.total*100) : 0) + '%';
+        // document.getElementById('ds-info').textContent = ds.total ? '已监测' : '待配置';
+        document.getElementById('db-info').textContent = db.total ? '已监测' : '待配置';
+
+        updateCharts(data);
+        document.getElementById('last-update-time').textContent = '最后更新: ' + new Date().toLocaleString('zh-CN');
+    } catch (e) {
+        showStatus('数据加载失败: ' + e.message, 'error');
+    }
+}
+
+function updateCharts(data) {
+    const ctx1 = document.getElementById('trend-chart').getContext('2d');
+    const allHistory = data.history || [];
+    const dateMap = {};
+    allHistory.forEach(h => { const d = h.run_date; if (!dateMap[d]) dateMap[d] = {}; dateMap[d][h.platform] = h.mentions; });
+
+    const dates = Object.keys(dateMap).sort();
+    // const dsData = dates.map(d => dateMap[d]['deepseek'] || 0);  // DeepSeek 隐藏
+    const dbData = dates.map(d => dateMap[d]['doubao'] || 0);
+
+    if (trendChart) { trendChart.destroy(); }
+    trendChart = new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [
+                // { label: 'DeepSeek', data: dsData, borderColor: '#4a90d9', backgroundColor: 'rgba(74,144,217,0.1)', tension: 0.3, fill: true },
+                { label: '豆包 AI', data: dbData, borderColor: '#e67e22', backgroundColor: 'rgba(230,126,34,0.1)', tension: 0.3, fill: true },
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+
+    const ctx2 = document.getElementById('rate-chart').getContext('2d');
+    if (rateChart) { rateChart.destroy(); }
+    const pf = data.platforms || {};
+    // const labels = ['DeepSeek', '豆包 AI'];  // DeepSeek 隐藏
+    const labels = ['豆包 AI'];
+    const rates = ['doubao'].map(p => { const d = pf[p] || {total:0, mentioned:0}; return d.total ? d.mentioned/d.total*100 : 0; });
+    rateChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: { labels: labels, datasets: [{ data: rates.map(r => Math.max(r, 0.5)), backgroundColor: ['#e67e22'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+}
+async function runNow() {
+    const btn = document.getElementById('btn-run');
+    btn.disabled = true;
+    btn.textContent = '启动中...';
+    showStatus('正在启动全量监测...', '');
+    try {
+        const resp = await fetch('/api/run');
+        const data = await resp.json();
+        if (data.status === 'accepted') {
+            showStatus('监测已启动，豆包每个词约1-2分钟，请耐心等待...', '');
+            document.getElementById('progress-bar-wrap').style.display = 'block';
+            pollRunProgress(data.task_id);
+        }
+    } catch (e) {
+        showStatus('启动失败: ' + e.message, 'error');
+        btn.disabled = false; btn.textContent = '立即监测';
+    }
+}
+
+async function pollRunProgress(taskId) {
+    const btn = document.getElementById('btn-run');
+    try {
+        const resp = await fetch('/api/run-status/' + taskId);
+        const data = await resp.json();
+        if (data.status === 'completed') {
+            document.getElementById('progress-fill').style.width = '100%';
+            document.getElementById('progress-text').textContent = '100%';
+            document.getElementById('progress-detail').textContent = '已完成！';
+            btn.textContent = '立即监测'; btn.disabled = false;
+            document.getElementById('progress-bar-wrap').style.display = 'none';
+            showStatus('全量监测完成！', '');
+            refresh();
+            loadKeywords();
+            return;
+        }
+        const pct = data.percent || 0;
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = pct + '%';
+        document.getElementById('progress-detail').textContent = '已处理 ' + data.progress + '/' + data.total + ' 次查询 (' + Math.floor((data.elapsed_seconds||0)/60) + '分' + ((data.elapsed_seconds||0)%60) + '秒)';
+        btn.textContent = '监测中 (' + Math.round(pct) + '%)';
+        runPollTimer = setTimeout(function() { pollRunProgress(taskId); }, 5000);
+    } catch(e) { runPollTimer = setTimeout(function() { pollRunProgress(taskId); }, 5000); }
+}
+
+async function customQuery() {
+    const keyword = document.getElementById('custom-keyword').value.trim();
+    const brand = document.getElementById('query-brand').value.trim() || '芭妃娅';
+    const platform = document.getElementById('custom-platform').value;
+    const btn = document.getElementById('btn-custom');
+    const resultDiv = document.getElementById('custom-result');
+    if (!keyword) { alert('请输入关键词'); return; }
+
+    btn.disabled = true; btn.textContent = '查询中...';
+    resultDiv.style.display = 'block';
+    var platformLabel = platform === 'all' ? 'DeepSeek + 豆包 AI' : platform;
+    resultDiv.innerHTML = '<div style="text-align:center;padding:20px;color:#888;">正在查询 ' + platformLabel + '，品牌: ' + brand + '</div>';
+
+    try {
+        const resp = await fetch('/api/custom-query?keyword=' + encodeURIComponent(keyword) + '&platform=' + platform + '&brand=' + encodeURIComponent(brand));
+        const data = await resp.json();
+        if (data.status !== 'ok') { resultDiv.innerHTML = '<div style="color:#e74c3c;">查询失败</div>'; return; }
+
+        const pnames = { deepseek: 'DeepSeek', doubao: '豆包 AI' };
+        let html = '<div style="font-weight:600;font-size:14px;margin-bottom:10px;">关键词: "' + data.keyword + '" 品牌: "' + data.brand + '"</div>';
+        data.results.forEach(function(r) {
+            const hasError = r.error && !r.answer_text;
+            const badge = hasError ? '<span class="badge badge-error">错误</span>' : (r.brand_mentioned ? '<span class="badge badge-yes">提及</span>' : '<span class="badge badge-no">未提及</span>');
+            html += '<div style="margin-bottom:12px;padding:12px;background:white;border-radius:8px;border:1px solid #eee;">';
+            html += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;"><strong>' + (pnames[r.platform] || r.platform) + '</strong>' + badge + '</div>';
+            if (hasError) { html += '<div style="color:#e74c3c;font-size:13px;">' + r.error + '</div>'; }
+            else if (r.answer_text) {
+                var answer = r.answer_text.length > 600 ? r.answer_text.substring(0, 600) + '...' : r.answer_text;
+                var re = new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+                var highlighted = answer.replace(re, '<span style="background:#fff3cd;font-weight:600;padding:0 2px;">' + brand + '</span>');
+                html += '<div style="font-size:13px;color:#555;line-height:1.7;max-height:200px;overflow-y:auto;">' + highlighted + '</div>';
+            }
+            html += '</div>';
+        });
+        resultDiv.innerHTML = html;
+    } catch(e) { resultDiv.innerHTML = '<div style="color:#e74c3c;">查询异常: ' + e.message + '</div>'; }
+    btn.disabled = false; btn.textContent = '查询';
+}
+
+function showStatus(msg, type) {
+    const bar = document.getElementById('status-bar');
+    bar.textContent = msg; bar.style.display = 'block';
+    bar.className = 'status-bar' + (type === 'error' ? ' error' : '');
+    if (type !== 'error') { setTimeout(function() { bar.style.display = 'none'; }, 8000); }
+}
+
+function showNoData() {
+    var cards = document.getElementById('overview-cards');
+    // 检查是否已经有 no-data 了，避免重复添加
+    if (cards.querySelector('.no-data')) return;
+    cards.style.display = 'none';
+    var container = cards.parentNode;
+    var nd = document.createElement('div');
+    nd.className = 'no-data';
+    nd.style.gridColumn = '1 / -1';
+    nd.innerHTML = '<div class="icon">📭</div><h3>还没有监测数据</h3><p style="color:#999;font-size:14px;margin-top:4px;">点击上方「立即监测」按钮开始首次监测</p>';
+    container.insertBefore(nd, cards.nextSibling);
+}
+
+function restoreCards() {
+    document.getElementById('overview-cards').style.display = 'grid';
+    var noDataEls = document.querySelectorAll('.no-data');
+    for (var i = 0; i < noDataEls.length; i++) {
+        if (noDataEls[i].querySelector('.icon')) noDataEls[i].remove();
+    }
+}
+
+async function clearData() {
+    if (!confirm('确定要清空所有监测数据吗？此操作不可恢复。')) return;
+    if (!confirm('再次确认：删除所有历史数据？')) return;
+    try {
+        const resp = await fetch('/api/data/clear', { method: 'POST' });
+        const data = await resp.json();
+        if (data.status === 'ok') {
+            showStatus('✅ 所有数据已清空', '');
+            // 同时清空自定义查询结果
+            document.getElementById('custom-result').style.display = 'none';
+            document.getElementById('custom-result').innerHTML = '';
+            refresh();
+        }
+    } catch(e) {
+        showStatus('清空失败: ' + e.message, 'error');
+    }
+}
+
+// 关键词管理
+async function loadKeywords() {
+    try {
+        const resp = await fetch('/api/keywords/status');
+        const data = await resp.json();
+        // 同步当前项目的品牌名到提及输入框
+        var brandInput = document.getElementById('query-brand');
+        if (brandInput && data.brand) brandInput.value = data.brand;
+
+        var list = document.getElementById('keyword-list');
+        var statusData = data.status || {};
+        if (!data.keywords || data.keywords.length === 0) {
+            list.innerHTML = '<div style="text-align:center;padding:12px;color:#888;">暂无关键词</div>';
+            return;
+        }
+        document.getElementById('kw-manage-count').textContent = data.total;
+        document.getElementById('keyword-count').textContent = data.total;
+
+        // 添加表头
+        var html = '<div style="display:flex;align-items:center;padding:6px 4px;font-size:11px;color:#999;border-bottom:1px solid #eee;font-weight:600;gap:4px;">' +
+            '<span style="flex:1;">关键词</span>' +
+            // '<span style="width:60px;text-align:center;">DS</span>' +  // DeepSeek 隐藏
+            '<span style="width:60px;text-align:center;">豆包</span>' +
+            '<span style="width:16px;"></span>' +
+            '</div>';
+
+        data.keywords.forEach(function(kw) {
+            var s = statusData[kw] || {};
+            // var ds = s['deepseek'] || {};  // DeepSeek 隐藏
+            var db = s['doubao'] || {};
+
+            // var dsIcon = ds.mentioned === true ? '✅' : ds.mentioned === false ? '❌' : '－';
+            var dbIcon = db.mentioned === true ? '✅' : db.mentioned === false ? '❌' : '－';
+            // var dsClickable = ds.mentioned !== null ? 'style="cursor:pointer;" onclick="showMentionDetail(\'' + kw.replace(/'/g, "\\'") + '\',\'deepseek\')" title="点击查看提及原文"' : '';
+            var dbClickable = db.mentioned !== null ? 'style="cursor:pointer;" onclick="showMentionDetail(\'' + kw.replace(/'/g, "\\'") + '\',\'doubao\')" title="点击查看提及原文"' : '';
+
+            html += '<div style="display:flex;align-items:center;padding:6px 4px;border-bottom:1px solid #f5f5f5;font-size:13px;gap:4px;">' +
+                '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;">' + kw + '</span>' +
+                // '<span ' + dsClickable + ' style="display:inline-flex;align-items:center;gap:2px;background:#f0f4ff;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:600;color:#4a90d9;' + (ds.mentioned !== null ? 'cursor:pointer;' : '') + '">DS ' + dsIcon + '</span>' +
+                '<span ' + dbClickable + ' style="display:inline-flex;align-items:center;gap:2px;background:#fff8f0;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:600;color:#e67e22;' + (db.mentioned !== null ? 'cursor:pointer;' : '') + '">豆包 ' + dbIcon + '</span>' +
+                '<span onclick="deleteKeyword(\'' + kw.replace(/'/g, "\\'") + '\')" style="color:#e74c3c;cursor:pointer;font-size:14px;padding:0 2px;user-select:none;">✕</span>' +
+                '</div>';
+        });
+        list.innerHTML = html;
+    } catch(e) {
+        document.getElementById('keyword-list').innerHTML = '<div style="text-align:center;padding:12px;color:#e74c3c;">加载失败</div>';
+    }
+}
+
+async function addKeyword() {
+    var input = document.getElementById('new-keyword');
+    var kw = input.value.trim();
+    if (!kw) { alert('请输入关键词'); return; }
+    try {
+        var resp = await fetch('/api/keywords/add', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({keyword: kw})
+        });
+        var data = await resp.json();
+        if (data.status === 'ok') {
+            input.value = '';
+            loadKeywords();
+        } else {
+            alert(data.message || '添加失败');
+        }
+    } catch(e) {
+        alert('添加失败: ' + e.message);
+    }
+}
+
+function closeMentionModal() {
+    document.getElementById('mention-modal').style.display = 'none';
+}
+
+async function showMentionDetail(keyword, platform) {
+    var modal = document.getElementById('mention-modal');
+    var title = document.getElementById('modal-title');
+    var badge = document.getElementById('modal-badge');
+    var content = document.getElementById('modal-content');
+    var brand = document.getElementById('query-brand').value.trim() || '芭妃娅';
+
+    var pname = platform === 'deepseek' ? 'DeepSeek' : '豆包 AI';
+    title.textContent = '「' + keyword + '」在 ' + pname + ' 的回答';
+    badge.textContent = '加载中...';
+    badge.className = '';
+    content.textContent = '正在加载...';
+    modal.style.display = 'flex';
+
+    try {
+        var resp = await fetch('/api/keywords/mention-text?keyword=' + encodeURIComponent(keyword) + '&platform=' + platform + '&brand=' + encodeURIComponent(brand));
+        var data = await resp.json();
+        if (data.status !== 'ok' || !data.answer_text) {
+            content.textContent = '(暂无回答内容)';
+            badge.textContent = data.brand_mentioned ? '✅ 提及' : '❌ 未提及';
+            badge.className = data.brand_mentioned ? 'badge badge-yes' : 'badge badge-no';
+            return;
+        }
+        badge.textContent = data.brand_mentioned ? '✅ 提及' : '❌ 未提及';
+        badge.className = data.brand_mentioned ? 'badge badge-yes' : 'badge badge-no';
+        // 高亮品牌名
+        var text = data.answer_text;
+        var re = new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+        content.innerHTML = text.replace(re, '<span style="background:#fff3cd;font-weight:600;padding:0 2px;">' + brand + '</span>');
+    } catch(e) {
+        content.textContent = '加载失败: ' + e.message;
+    }
+}
+
+// === 项目管理 ===
+async function loadProjects() {
+    try {
+        var resp = await fetch('/api/projects');
+        var data = await resp.json();
+        var sel = document.getElementById('project-selector');
+        var projects = data.projects || {};
+        var current = data.current || '';
+        var html = '';
+        Object.keys(projects).forEach(function(pid) {
+            var p = projects[pid];
+            var selected = (pid === current) ? ' selected' : '';
+            html += '<option value="' + pid + '"' + selected + '>' + (p.name || pid) + '</option>';
+        });
+        sel.innerHTML = html;
+        // 更新当前项目横幅
+        var cur = projects[current] || {};
+        document.getElementById('banner-project-name').textContent = cur.name || current;
+        document.getElementById('banner-brand-name').textContent = '品牌: ' + (cur.brand || '');
+    } catch(e) {}
+}
+
+function doSwitch() {
+    var sel = document.getElementById('project-selector');
+    var pid = sel.value;
+    if (!pid) return;
+    window.location.href = '/go/' + pid;
+}
+
+function showCreateProject() {
+    document.getElementById('create-project-modal').style.display = 'flex';
+}
+
+function deleteCurrentProject() {
+    var sel = document.getElementById('project-selector');
+    var pid = sel.value;
+    var name = sel.options[sel.selectedIndex].text;
+    if (!pid || pid === 'bafeiya') { showStatus('不能删除默认项目', 'error'); return; }
+    if (!confirm('确定删除项目「' + name + '」？此操作不可恢复！')) return;
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/projects/delete', false);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.send(JSON.stringify({project_id: pid}));
+    window.location.href = '/go/bafeiya';
+}
+
+function hideCreateProject() {
+    document.getElementById('create-project-modal').style.display = 'none';
+    document.getElementById('new-pid').value = '';
+    document.getElementById('new-pname').value = '';
+    document.getElementById('new-pbrand').value = '';
+}
+
+async function createProject() {
+    var pid = document.getElementById('new-pid').value.trim();
+    var name = document.getElementById('new-pname').value.trim();
+    var brand = document.getElementById('new-pbrand').value.trim();
+    if (!pid || !name || !brand) { alert('请填写所有字段'); return; }
+    try {
+        var resp = await fetch('/api/projects/create', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({project_id: pid, name: name, brand: brand, keywords: []})
+        });
+        var data = await resp.json();
+        if (data.status === 'ok') {
+            hideCreateProject();
+            // 创建后自动切换到新项目并整页重载
+            window.location.href = '/go/' + pid;
+            showStatus('项目「' + name + '」创建成功！可切换后添加关键词', '');
+        } else {
+            alert(data.message || '创建失败');
+        }
+    } catch(e) {
+        alert('创建失败: ' + e.message);
+    }
+}
+// === 项目管理结束 ===
+
+async function deleteKeyword(kw) {
+    if (!confirm('确定删除关键词「' + kw + '」？')) return;
+    try {
+        var resp = await fetch('/api/keywords/delete', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({keyword: kw})
+        });
+        var data = await resp.json();
+        if (data.status === 'ok') {
+            loadKeywords();
+        } else {
+            alert(data.message || '删除失败');
+        }
+    } catch(e) {
+        alert('删除失败: ' + e.message);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    refresh();
+    setInterval(refresh, 60000);
+    loadKeywords();
+    loadProjects();
+    document.getElementById('custom-keyword').addEventListener('keydown', function(e) { if (e.key === 'Enter') customQuery(); });
+    document.getElementById('new-keyword').addEventListener('keydown', function(e) { if (e.key === 'Enter') addKeyword(); });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') { closeMentionModal(); hideCreateProject(); }
+    });
+});
+</script>
+</body>
+</html>

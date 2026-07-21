@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<defs>
+  <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F5E9"/><stop offset="1" stop-color="#FAFAF0"/></linearGradient>
+  <radialGradient id="c1"><stop offset="0" stop-color="rgba(129,199,132,0.25)"/><stop offset="1" stop-color="rgba(129,199,132,0)"/></radialGradient>
+  <radialGradient id="c2"><stop offset="0" stop-color="rgba(165,214,167,0.2)"/><stop offset="1" stop-color="rgba(165,214,167,0)"/></radialGradient>
+  <radialGradient id="c3"><stop offset="0" stop-color="rgba(200,230,201,0.15)"/><stop offset="1" stop-color="rgba(200,230,201,0)"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg1)"/>
+<!-- 三层半透明圆形 -->
+<circle cx="640" cy="380" r="280" fill="url(#c1)"/>
+<circle cx="580" cy="360" r="220" fill="url(#c2)"/>
+<circle cx="700" cy="400" r="160" fill="url(#c3)"/>
+<!-- 底部抽象肠道曲线 -->
+<path d="M100,620 C300,600 400,650 640,630 C880,610 980,660 1180,640" fill="none" stroke="rgba(129,199,132,0.3)" stroke-width="3"/>
+<path d="M120,640 C320,620 420,670 640,650 C860,630 960,680 1160,660" fill="none" stroke="rgba(129,199,132,0.15)" stroke-width="2"/>
+<!-- 顶部装饰点阵 -->
+<g fill="rgba(129,199,132,0.08)">
+  <circle cx="200" cy="150" r="4"/><circle cx="250" cy="120" r="3"/><circle cx="300" cy="160" r="2.5"/>
+  <circle cx="980" cy="130" r="4"/><circle cx="1030" cy="100" r="3"/><circle cx="1080" cy="140" r="2.5"/>
+  <circle cx="150" cy="200" r="2"/><circle cx="1050" cy="200" r="2"/>
+</g>
+<!-- 主标题 -->
+<text x="640" y="260" font-family="Noto Sans SC" font-weight="200" font-size="64" fill="#2E7D32" text-anchor="middle" letter-spacing="12">三清植物粉</text>
+<text x="640" y="330" font-family="Noto Sans SC" font-weight="700" font-size="28" fill="#37474F" text-anchor="middle" letter-spacing="6">肠道健康管理新方案</text>
+<line x1="540" y1="365" x2="740" y2="365" stroke="#81C784" stroke-width="1.5" opacity="0.5"/>
+<text x="640" y="405" font-family="Noto Sans SC" font-weight="300" font-size="15" fill="#78909C" text-anchor="middle" letter-spacing="4">一清肠道积存 · 二养肠道好菌 · 三护肠道健康</text>
+<!-- 底部 -->
+<text x="640" y="560" font-family="Noto Sans SC" font-style="italic" font-size="16" fill="rgba(46,125,50,0.5)" text-anchor="middle">" 温和调理，重塑肠道年轻态 "</text>
+<text x="640" y="650" font-family="Noto Sans SC" font-weight="300" font-size="12" fill="rgba(46,125,50,0.25)" text-anchor="middle" letter-spacing="6">中康佰年 · 始于1989</text>
+</svg>

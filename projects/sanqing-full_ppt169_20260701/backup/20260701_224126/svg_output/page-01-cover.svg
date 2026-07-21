@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F5E9"/><stop offset="1" stop-color="#FAFAF0"/></linearGradient>
+<radialGradient id="rc1"><stop offset="0" stop-color="rgba(46,125,50,0.12)"/><stop offset="1" stop-color="rgba(46,125,50,0)"/></radialGradient>
+<radialGradient id="rc2"><stop offset="0" stop-color="rgba(129,199,132,0.08)"/><stop offset="1" stop-color="rgba(129,199,132,0)"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg1)"/>
+<circle cx="640" cy="380" r="260" fill="url(#rc1)"/>
+<circle cx="560" cy="360" r="180" fill="url(#rc2)"/>
+<path d="M80,620 C280,600 400,650 640,630 C880,610 1000,660 1200,640" fill="none" stroke="rgba(46,125,50,0.12)" stroke-width="2"/>
+<text x="640" y="270" font-family="Noto Sans SC" font-weight="700" font-size="56" fill="#2E7D32" text-anchor="middle" letter-spacing="10">三清植物粉</text>
+<text x="640" y="330" font-family="Noto Sans SC" font-weight="300" font-size="24" fill="#37474F" text-anchor="middle" letter-spacing="6">肠道健康管理新方案</text>
+<line x1="540" y1="365" x2="740" y2="365" stroke="#2E7D32" stroke-width="1" opacity="0.4"/>
+<text x="640" y="420" font-family="Noto Sans SC" font-weight="400" font-size="15" fill="#78909C" text-anchor="middle" letter-spacing="4">一清肠道积存 · 二养肠道好菌 · 三护肠道健康</text>
+<text x="640" y="630" font-family="Noto Sans SC" font-weight="300" font-size="12" fill="rgba(46,125,50,0.3)" text-anchor="middle" letter-spacing="6">中康佰年 · 始于1989</text>
+</svg>

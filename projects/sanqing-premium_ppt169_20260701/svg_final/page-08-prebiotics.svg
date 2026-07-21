@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FFFDE7" />
+<text x="80" y="65" font-family="Noto Sans SC" font-weight="700" font-size="14" fill="#F57F17" letter-spacing="4">🌱 养菌原理</text>
+<text x="80" y="120" font-family="Noto Sans SC" font-weight="700" font-size="38" fill="#37474F">低聚果糖 — 好菌的专属养料</text>
+<line x1="80" y1="145" x2="160" y2="145" stroke="#81C784" stroke-width="3" />
+
+<g transform="translate(80,320)">
+  <path fill="rgba(255,241,118,0.4)" stroke="#FFD54F" stroke-width="1.5" d="M5,20 H35 A5,5 0 0 1 40,25 V55 A5,5 0 0 1 35,60 H5 A5,5 0 0 1 0,55 V25 A5,5 0 0 1 5,20 Z" />
+  <line x1="40" y1="40" x2="70" y2="40" stroke="#FFD54F" stroke-width="2" />
+  <path fill="rgba(255,241,118,0.4)" stroke="#FFD54F" stroke-width="1.5" d="M75,20 H105 A5,5 0 0 1 110,25 V55 A5,5 0 0 1 105,60 H75 A5,5 0 0 1 70,55 V25 A5,5 0 0 1 75,20 Z" />
+  <line x1="110" y1="40" x2="140" y2="40" stroke="#FFD54F" stroke-width="2" />
+  <path fill="rgba(255,241,118,0.4)" stroke="#FFD54F" stroke-width="1.5" d="M145,20 H175 A5,5 0 0 1 180,25 V55 A5,5 0 0 1 175,60 H145 A5,5 0 0 1 140,55 V25 A5,5 0 0 1 145,20 Z" />
+  <line x1="180" y1="40" x2="210" y2="40" stroke="#FFD54F" stroke-width="2" />
+  <path fill="rgba(255,241,118,0.4)" stroke="#FFD54F" stroke-width="1.5" d="M215,20 H245 A5,5 0 0 1 250,25 V55 A5,5 0 0 1 245,60 H215 A5,5 0 0 1 210,55 V25 A5,5 0 0 1 215,20 Z" />
+  
+  <line x1="250" y1="40" x2="290" y2="10" stroke="#AED581" stroke-width="1.5" />
+  <circle cx="305" cy="5" r="12" fill="rgba(174,213,129,0.3)" stroke="#AED581" stroke-width="1" />
+  <line x1="250" y1="40" x2="290" y2="40" stroke="#AED581" stroke-width="1.5" />
+  <circle cx="305" cy="40" r="12" fill="rgba(174,213,129,0.3)" stroke="#AED581" stroke-width="1" />
+  <line x1="250" y1="40" x2="290" y2="70" stroke="#AED581" stroke-width="1.5" />
+  <circle cx="305" cy="75" r="12" fill="rgba(174,213,129,0.3)" stroke="#AED581" stroke-width="1" />
+  
+  <line x1="305" y1="5" x2="335" y2="-10" stroke="#AED581" stroke-width="1" />
+  <circle cx="345" cy="-12" r="8" fill="rgba(174,213,129,0.2)" stroke="#AED581" stroke-width="0.8" />
+  <line x1="305" y1="40" x2="335" y2="30" stroke="#AED581" stroke-width="1" />
+  <circle cx="345" cy="30" r="8" fill="rgba(174,213,129,0.2)" stroke="#AED581" stroke-width="0.8" />
+  <line x1="305" y1="75" x2="335" y2="85" stroke="#AED581" stroke-width="1" />
+  <circle cx="345" cy="88" r="8" fill="rgba(174,213,129,0.2)" stroke="#AED581" stroke-width="0.8" />
+</g>
+<text x="640" y="530" font-family="Noto Sans SC" font-size="14" fill="#558B2F" text-anchor="middle" font-weight="500">只喂养好菌，不喂养坏菌 · 帮助构建健康的肠道微生态</text>
+</svg>

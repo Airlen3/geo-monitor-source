@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FAFAF0" />
+<text x="80" y="65" font-family="Noto Sans SC" font-weight="700" font-size="14" fill="#2E7D32" letter-spacing="4">🌿 配方成分</text>
+<text x="80" y="120" font-family="Noto Sans SC" font-weight="700" font-size="38" fill="#37474F">看得见的配方 · 看得见的用心</text>
+<line x1="80" y1="145" x2="160" y2="145" stroke="#81C784" stroke-width="3" />
+<g transform="translate(60,210)">
+  <path fill="#AED581" opacity="0.08" stroke="#AED581" stroke-width="1" d="M20,0 H240 A20,20 0 0 1 260,20 V240 A20,20 0 0 1 240,260 H20 A20,20 0 0 1 0,240 V20 A20,20 0 0 1 20,0 Z" />
+  <path d="M60,100 C80,60 120,50 130,80 C140,110 110,130 90,120 C70,110 80,140 130,160" fill="none" stroke="#AED581" stroke-width="1.5" opacity="0.4" />
+  <text x="130" y="195" font-family="Noto Sans SC" font-weight="700" font-size="18" fill="#558B2F" text-anchor="middle">圆苞车前子壳粉</text>
+  <text x="130" y="225" font-family="Noto Sans SC" font-size="12" fill="#546E7A" text-anchor="middle">膳食纤维80% · 通便能手</text>
+</g>
+<g transform="translate(340,210)">
+  <path fill="#FFE082" opacity="0.08" stroke="#FFE082" stroke-width="1" d="M20,0 H240 A20,20 0 0 1 260,20 V240 A20,20 0 0 1 240,260 H20 A20,20 0 0 1 0,240 V20 A20,20 0 0 1 20,0 Z" />
+  <path d="M100,80 L160,80 L160,100 L100,100 Z" fill="none" stroke="#FFE082" stroke-width="1.5" opacity="0.4" />
+  <path d="M110,120 L150,120 M110,140 L150,140 M110,160 L130,160" stroke="#FFE082" stroke-width="1.5" opacity="0.4" />
+  <text x="130" y="195" font-family="Noto Sans SC" font-weight="700" font-size="18" fill="#F57F17" text-anchor="middle">低聚果糖</text>
+  <text x="130" y="225" font-family="Noto Sans SC" font-size="12" fill="#546E7A" text-anchor="middle">天然益生元 · 好菌养料</text>
+</g>
+<g transform="translate(620,210)">
+  <path fill="#D7CCC8" opacity="0.08" stroke="#D7CCC8" stroke-width="1" d="M20,0 H240 A20,20 0 0 1 260,20 V240 A20,20 0 0 1 240,260 H20 A20,20 0 0 1 0,240 V20 A20,20 0 0 1 20,0 Z" />
+  <path d="M90,80 C110,60 150,60 170,80 C150,100 110,100 90,80" fill="none" stroke="#D7CCC8" stroke-width="1.5" opacity="0.4" />
+  <path d="M110,100 L150,100 M120,120 L140,120" stroke="#D7CCC8" stroke-width="1.5" opacity="0.4" />
+  <text x="130" y="195" font-family="Noto Sans SC" font-weight="700" font-size="18" fill="#6D4C41" text-anchor="middle">库拉索芦荟凝胶</text>
+  <text x="130" y="225" font-family="Noto Sans SC" font-size="12" fill="#546E7A" text-anchor="middle">天然植物萃取 · 温和滋养</text>
+</g>
+<g transform="translate(900,210)">
+  <path fill="#CE93D8" opacity="0.08" stroke="#CE93D8" stroke-width="1" d="M20,0 H240 A20,20 0 0 1 260,20 V240 A20,20 0 0 1 240,260 H20 A20,20 0 0 1 0,240 V20 A20,20 0 0 1 20,0 Z" />
+  <path d="M90,100 L130,70 L170,100" fill="none" stroke="#CE93D8" stroke-width="1.5" opacity="0.4" />
+  <path d="M110,120 L150,120 M115,140 L145,140" stroke="#CE93D8" stroke-width="1.5" opacity="0.4" />
+  <text x="130" y="195" font-family="Noto Sans SC" font-weight="700" font-size="18" fill="#7B1FA2" text-anchor="middle">显齿蛇葡萄叶</text>
+  <text x="130" y="225" font-family="Noto Sans SC" font-size="12" fill="#546E7A" text-anchor="middle">特有黄酮 · 植物营养素</text>
+</g>
+</svg>

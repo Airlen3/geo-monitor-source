@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#FAFAF0" />
+<text x="80" y="65" font-family="Noto Sans SC" font-weight="700" font-size="14" fill="#2E7D32" letter-spacing="4">⚖️ 对比分析</text>
+<text x="80" y="120" font-family="Noto Sans SC" font-weight="700" font-size="38" fill="#37474F">补菌 vs 养菌</text>
+<line x1="80" y1="145" x2="160" y2="145" stroke="#81C784" stroke-width="3" />
+
+<g transform="translate(80,200)">
+  <path fill="#F5F5F5" stroke="#E0E0E0" stroke-width="1" d="M16,0 H484 A16,16 0 0 1 500,16 V364 A16,16 0 0 1 484,380 H16 A16,16 0 0 1 0,364 V16 A16,16 0 0 1 16,0 Z" />
+  <path fill="#E0E0E0" d="M16,0 H484 A16,16 0 0 1 500,16 V39 A16,16 0 0 1 484,55 H16 A16,16 0 0 1 0,39 V16 A16,16 0 0 1 16,0 Z" /><path fill="#E0E0E0" d="M16,10 H484 A16,16 0 0 1 500,26 V39 A16,16 0 0 1 484,55 H16 A16,16 0 0 1 0,39 V26 A16,16 0 0 1 16,10 Z" />
+  <text x="250" y="35" font-family="Noto Sans SC" font-weight="700" font-size="20" fill="#78909C" text-anchor="middle">❌ 益生菌 · 请外援</text>
+  
+  <g fill="#BDBDBD" opacity="0.5">
+    <circle cx="150" cy="120" r="4" /><circle cx="250" cy="110" r="4" /><circle cx="200" cy="150" r="4" />
+    <circle cx="300" cy="130" r="4" opacity="0.3" /><circle cx="180" cy="100" r="4" opacity="0.2" />
+    <circle cx="280" cy="160" r="4" opacity="0.15" />
+    <circle cx="320" cy="100" r="4" opacity="0.1" /><circle cx="150" cy="170" r="4" opacity="0.08" />
+  </g>
+</g>
+<text x="640" y="390" font-family="Noto Sans SC" font-weight="700" font-size="28" fill="#66BB6A" text-anchor="middle">VS</text>
+
+<g transform="translate(700,200)">
+  <path fill="rgba(129,199,132,0.06)" stroke="#81C784" stroke-width="2" d="M16,0 H484 A16,16 0 0 1 500,16 V364 A16,16 0 0 1 484,380 H16 A16,16 0 0 1 0,364 V16 A16,16 0 0 1 16,0 Z" />
+  <path fill="#81C784" d="M16,0 H484 A16,16 0 0 1 500,16 V39 A16,16 0 0 1 484,55 H16 A16,16 0 0 1 0,39 V16 A16,16 0 0 1 16,0 Z" /><path fill="#81C784" d="M16,10 H484 A16,16 0 0 1 500,26 V39 A16,16 0 0 1 484,55 H16 A16,16 0 0 1 0,39 V26 A16,16 0 0 1 16,10 Z" />
+  <text x="250" y="35" font-family="Noto Sans SC" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">✅ 三清植物粉 · 建队伍</text>
+  
+  <g fill="#81C784" opacity="0.4">
+    <circle cx="150" cy="120" r="5" /><circle cx="220" cy="105" r="5" /><circle cx="180" cy="150" r="5" />
+    <circle cx="280" cy="130" r="5" /><circle cx="200" cy="100" r="5" /><circle cx="260" cy="155" r="5" />
+    <circle cx="320" cy="115" r="5" /><circle cx="140" cy="160" r="5" /><circle cx="300" cy="150" r="5" />
+  </g>
+</g>
+</svg>
